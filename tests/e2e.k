@@ -16,5 +16,6 @@ fn main() {
         assert(write_file_atomic(file, t.data[..cut]) && storage_memtable::recover(file, b, valid) == 4 && valid == first && b.index.len == 1);
     }
     t.data[first + 4096] ^= 1; assert(write_file_atomic(file, t.data) && storage_memtable::recover(file, b, valid) == 2 && valid == first && b.index.len == 1);
+    for rc in 9 { assert(storage_memtable::memtable_diagnostic(rc).len > 0); }
     assert(storage_memtable::memtable_diagnostic(8) == "not found"); print("E2E OK");
 }

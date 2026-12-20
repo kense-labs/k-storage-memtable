@@ -28,9 +28,6 @@ fn visible_at(data: const u8[:], key: const u8[:], at: i64, state: Snapshot&, va
         let end = 25 + kl + vl;
         if h.len < end + 4 { next.torn = true; break; }
         if !mem_crc::verify(h[..end], mem_crc::read32(h, end)) { return 2, pos; }
-        if rev <= at && h[25..25 + kl] == key {
-            next.found = h[20] == 0; next.revision = rev; start = pos + 25 + kl; stop = pos + end;
-        }
         next.latest = rev; pos += end + 4;
     }
     next.valid_bytes = pos; state = next;
