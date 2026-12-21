@@ -17,5 +17,10 @@ fn main() {
     }
     t.data[first + 4096] ^= 1; assert(write_file_atomic(file, t.data) && storage_memtable::recover(file, b, valid) == 2 && valid == first && b.index.len == 1);
     for rc in 9 { assert(storage_memtable::memtable_diagnostic(rc).len > 0); }
-    assert(storage_memtable::memtable_diagnostic(8) == "not found"); print("E2E OK");
+    assert(storage_memtable::memtable_diagnostic(8) == "not found");
+    var lk = storage_memtable::Table { .. }; var lout: u8[>..] = [];
+    assert(storage_memtable::insert_entry(lk, 1, "prefix/long-key-01", "v1", false) == 0);
+    assert(storage_memtable::insert_entry(lk, 2, "prefix/long-key-02", "v2", false) == 0);
+    assert(storage_memtable::lookup(lk, "prefix/long-key-01", 2, lout) == 0 && lout[..] == "v1");
+    print("E2E OK");
 }
